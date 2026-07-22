@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-matrix-bg: #030303;
+  --color-matrix-line: #1A1A1A;
+  --color-matrix-panel: #0A0A0A;
+  --color-matrix-text: #F0F0F0;
+  --color-matrix-acid: #E2FF00;
+  --color-matrix-red: #FF2A2A;
+
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-matrix-line); /* Lines color */
+    color: var(--color-matrix-text);
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  /* This is the secret to Perfect Alignment Chaos */
+  /* The container has gap 1px and bg-line. The children have bg-panel. It creates a perfect grid */
+  .perfect-grid {
+    @apply grid gap-[1px] bg-matrix-line p-[1px];
+  }
+  
+  .perfect-panel {
+    @apply bg-matrix-panel p-6 md:p-10 relative overflow-hidden;
+  }
+
+  /* Perfect Input Styling */
+  .perfect-input {
+    @apply w-full bg-matrix-bg border border-matrix-line text-matrix-text p-4 outline-none 
+           focus:border-matrix-acid transition-colors font-mono text-sm;
+  }
+  
+  .perfect-btn {
+    @apply bg-matrix-bg border border-matrix-line text-matrix-text px-8 py-4 
+           hover:bg-matrix-acid hover:text-black uppercase tracking-widest font-bold transition-all;
+  }
+}
